@@ -5,7 +5,10 @@ export const Showroom = () => {
   return (
     <section id="showroom" ref={ref} className="relative bg-parchment-dark py-28 md:py-36 overflow-hidden grain">
       <div className="absolute inset-0 gradient-warm opacity-100" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] max-w-[900px] max-h-[900px] rounded-full" style={{ background: "radial-gradient(circle, hsl(var(--gold)/0.18), transparent 65%)" }} />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] max-w-[900px] max-h-[900px] rounded-full" data-parallax="0.5" data-parallax-scale="0.08" style={{ background: "radial-gradient(circle, hsl(var(--gold)/0.18), transparent 65%)" }} />
+
+      {/* Parallax word */}
+      <div className="absolute -top-10 left-1/2 -translate-x-1/2 font-serif italic text-[18vw] text-offwhite/[0.04] pointer-events-none select-none" data-parallax="-0.4">Visit</div>
 
       <div className="container relative grid lg:grid-cols-2 gap-12 items-center">
         <div className="reveal" data-reveal>
@@ -35,7 +38,7 @@ export const Showroom = () => {
         </div>
 
         <div className="reveal" data-reveal style={{ transitionDelay: "200ms" }}>
-          <div className="relative aspect-[4/5] border border-gold/30 overflow-hidden bg-walnut">
+          <div className="relative aspect-[4/5] border border-gold/30 overflow-hidden bg-walnut" data-parallax="0.25">
             <iframe
               title="Deepali Furniture Mall location"
               src="https://www.google.com/maps?q=Deepali+Furniture+Mall+Narayangaon&output=embed"

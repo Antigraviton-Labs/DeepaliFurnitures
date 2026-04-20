@@ -16,10 +16,13 @@ const Stat = ({ to, suffix, label }: { to: number; suffix: string; label: string
 export const About = () => {
   const ref = useReveal<HTMLElement>();
   return (
-    <section id="about" ref={ref} className="bg-linen py-28 md:py-40">
-      <div className="container grid md:grid-cols-2 gap-16 items-center">
+    <section id="about" ref={ref} className="bg-linen py-28 md:py-40 relative overflow-hidden">
+      {/* Decorative parallax accents */}
+      <div className="absolute top-20 right-10 font-serif text-[20rem] text-espresso/[0.04] leading-none pointer-events-none select-none" data-parallax="-0.5">1981</div>
+
+      <div className="container grid md:grid-cols-2 gap-16 items-center relative">
         <div className="reveal" data-reveal>
-          <div className="relative aspect-[4/5] wood-grain overflow-hidden">
+          <div className="relative aspect-[4/5] wood-grain overflow-hidden" data-parallax="0.3" data-parallax-scale="0.05">
             <div className="absolute inset-0 grain" />
             <div className="absolute inset-8 border border-gold/40" />
             <div className="absolute bottom-8 left-8 right-8 text-offwhite">
