@@ -10,11 +10,8 @@ const ITEMS = [
 export const WhyUs = () => {
   const ref = useReveal<HTMLElement>();
   return (
-    <section ref={ref} className="bg-parchment-dark grain py-28 md:py-36 relative overflow-hidden">
-      {/* Parallax watermark */}
-      <div className="absolute top-1/2 -translate-y-1/2 -right-20 font-serif italic text-[22vw] text-offwhite/[0.025] leading-none pointer-events-none select-none" data-parallax="-0.5">Craft</div>
-
-      <div className="container relative">
+    <section ref={ref} className="bg-parchment-dark grain py-28 md:py-36 relative">
+      <div className="container">
         <div className="max-w-3xl mb-20">
           <p className="font-eyebrow text-[10px] text-gold mb-4 reveal" data-reveal>Why Deepali</p>
           <h2 className="font-serif text-offwhite text-5xl md:text-6xl leading-[0.95] reveal" data-reveal style={{ transitionDelay: "100ms" }}>
@@ -23,13 +20,7 @@ export const WhyUs = () => {
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-offwhite/10 border border-offwhite/10">
           {ITEMS.map((it, i) => (
-            <div
-              key={it.title}
-              data-reveal
-              data-parallax={(i % 2 === 0 ? -0.15 : 0.15).toString()}
-              className="reveal bg-parchment-dark p-10 group hover:bg-walnut transition-colors duration-700"
-              style={{ transitionDelay: `${i * 100}ms` }}
-            >
+            <div key={it.title} data-reveal className="reveal bg-parchment-dark p-10 group hover:bg-walnut transition-colors duration-700" style={{ transitionDelay: `${i * 100}ms` }}>
               <div className="h-14 w-14 border border-gold/50 flex items-center justify-center mb-8 group-hover:bg-gold group-hover:text-parchment-dark transition-colors text-gold">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" className="h-6 w-6">
                   <path d={it.icon} strokeLinecap="round" />
