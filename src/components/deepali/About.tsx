@@ -19,12 +19,22 @@ export const About = () => {
     <section id="about" ref={ref} className="bg-linen py-28 md:py-40">
       <div className="container grid md:grid-cols-2 gap-16 items-center">
         <div className="reveal" data-reveal>
-          <div className="relative aspect-[4/5] wood-grain overflow-hidden">
-            <div className="absolute inset-0 grain" />
-            <div className="absolute inset-8 border border-gold/40" />
-            <div className="absolute bottom-8 left-8 right-8 text-offwhite">
-              <p className="font-eyebrow text-[10px] text-gold">Our Heritage</p>
-              <p className="font-serif text-3xl mt-2 leading-tight">Four decades<br/>of craft.</p>
+          <div className="relative aspect-[4/5] overflow-hidden border-2 border-gold/80 p-6 bg-parchment-dark">
+            {/* Image Container */}
+            <div 
+              className="absolute inset-6 bg-cover bg-center border border-gold/60"
+              style={{ backgroundImage: "url('/deepal%20furnitures.jpg')" }}
+            />
+            
+            {/* Dark Overlay */}
+            <div className="absolute inset-6 bg-black/40" />
+            
+            {/* Text at Top-Left */}
+            <div className="relative z-10 h-full flex flex-col justify-start pt-6 pl-6">
+              <div className="text-offwhite">
+                <p className="font-eyebrow text-[10px] text-gold">Our Heritage</p>
+                <p className="font-serif text-3xl mt-2 leading-tight">Four decades<br/>of craft.</p>
+              </div>
             </div>
           </div>
         </div>

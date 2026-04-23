@@ -22,3 +22,21 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Production
+.env
+.env.local
+.env.production.local
+
+# Lovable
+.lovable
+.lovable/
+
+# Build outputs
+build/
+*.tsbuildinfo
+
+# OS
+.AppleDouble
+.LSOverride
+Thumbs.db

@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 
 const PIECES = [
-  { name: "Milano Sofa Set", material: "Sheesham · Velvet", desc: "L-shaped, 5-seater with chaise lounge.", tone: "from-[hsl(22_45%_22%)] to-[hsl(22_55%_14%)]" },
-  { name: "Regal King Bed", material: "Solid Teak", desc: "Hand-carved headboard, queen & king sizes.", tone: "from-[hsl(28_40%_28%)] to-[hsl(22_50%_16%)]" },
-  { name: "Executive Throne", material: "Italian Leather", desc: "Ergonomic recline with brass detailing.", tone: "from-[hsl(20_30%_18%)] to-[hsl(22_50%_10%)]" },
-  { name: "Heritage Dining", material: "Sheesham · 8-Seater", desc: "Live-edge top with classic turned legs.", tone: "from-[hsl(30_35%_26%)] to-[hsl(22_45%_18%)]" },
-  { name: "Atelier Wardrobe", material: "Engineered Oak", desc: "4-door with full-length mirror, soft close.", tone: "from-[hsl(25_38%_22%)] to-[hsl(22_50%_12%)]" },
-  { name: "Lumière Coffee Table", material: "Walnut · Brass", desc: "Sculpted base with tempered glass top.", tone: "from-[hsl(22_50%_24%)] to-[hsl(22_55%_14%)]" },
-  { name: "Maharaja Diwan", material: "Rosewood", desc: "Traditional carved diwan with cushions.", tone: "from-[hsl(18_45%_24%)] to-[hsl(22_55%_12%)]" },
-  { name: "Boardroom Console", material: "Burnished Oak", desc: "12-seater conference with cable management.", tone: "from-[hsl(28_30%_20%)] to-[hsl(22_50%_10%)]" },
+  { name: "Milano Sofa Set", material: "Sheesham · Velvet", desc: "L-shaped, 5-seater with chaise lounge.", tone: "from-[hsl(22_45%_22%)] to-[hsl(22_55%_14%)]", image: "/images/1.jpg" },
+  { name: "Regal King Bed", material: "Solid Teak", desc: "Hand-carved headboard, queen & king sizes.", tone: "from-[hsl(28_40%_28%)] to-[hsl(22_50%_16%)]", image: "/images/2.jpg" },
+  { name: "Executive Throne", material: "Italian Leather", desc: "Ergonomic recline with brass detailing.", tone: "from-[hsl(20_30%_18%)] to-[hsl(22_50%_10%)]", image: "/images/3.jpg" },
+  { name: "Heritage Dining", material: "Sheesham · 8-Seater", desc: "Live-edge top with classic turned legs.", tone: "from-[hsl(30_35%_26%)] to-[hsl(22_45%_18%)]", image: "/images/4.jpg" },
+  { name: "Atelier Wardrobe", material: "Engineered Oak", desc: "4-door with full-length mirror, soft close.", tone: "from-[hsl(25_38%_22%)] to-[hsl(22_50%_12%)]", image: "/images/5.jpg" },
+  { name: "Lumière Coffee Table", material: "Walnut · Brass", desc: "Sculpted base with tempered glass top.", tone: "from-[hsl(22_50%_24%)] to-[hsl(22_55%_14%)]", image: "/images/6.jpg" },
+  { name: "Maharaja Diwan", material: "Rosewood", desc: "Traditional carved diwan with cushions.", tone: "from-[hsl(18_45%_24%)] to-[hsl(22_55%_12%)]", image: "/images/7.jpg" },
+  { name: "Boardroom Console", material: "Burnished Oak", desc: "12-seater conference with cable management.", tone: "from-[hsl(28_30%_20%)] to-[hsl(22_50%_10%)]", image: "/images/8.jpg" },
 ];
 
 export const FeaturedCollection = () => {
@@ -87,21 +87,41 @@ export const FeaturedCollection = () => {
   );
 };
 
-const Card = ({ name, material, desc, tone, index, mobile = false }: { name: string; material: string; desc: string; tone: string; index: number; mobile?: boolean }) => {
+const Card = ({ name, material, desc, tone, index, image, mobile = false }: { name: string; material: string; desc: string; tone: string; index: number; image: string; mobile?: boolean }) => {
   return (
     <article
       className={`group relative shrink-0 overflow-hidden bg-espresso ${mobile ? "w-full aspect-[4/5]" : "w-[58vw] md:w-[42vw] lg:w-[32vw] h-[72vh]"}`}
     >
-      <div className={`absolute inset-0 bg-gradient-to-br ${tone}`} />
-      <div className="absolute inset-0 grain" />
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700" style={{ background: "radial-gradient(circle at 50% 80%, hsl(var(--gold)/0.25), transparent 70%)" }} />
+      {/* Image background */}
+      <div
+        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+        style={{ backgroundImage: `url('${image}')` }}
+      />
 
-      <div className="absolute top-6 left-6 right-6 flex justify-between items-start text-offwhite/70">
+      {/* Gradient overlay on hover */}
+      <div className="absolute inset-0 bg-gradient-to-br opacity-0 group-hover:opacity-60 transition-opacity duration-700" style={{ background: "linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5))" }} />
+
+      {/* Default content - Top info */}
+      <div className="absolute top-6 left-6 right-6 flex justify-between items-start text-offwhite/70 z-10">
         <span className="font-eyebrow text-[9px]">N° {String(index + 1).padStart(2, "0")}</span>
         <span className="font-eyebrow text-[9px] text-gold">{material}</span>
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 p-8 text-offwhite">
+      {/* Hover content - Text overlay */}
+      <div className="absolute inset-0 flex flex-col justify-center items-center p-8 text-center opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-20">
+        <h3 className="font-serif text-3xl md:text-4xl text-offwhite mb-3">{name}</h3>
+        <p className="text-offwhite/90 text-sm max-w-xs mb-6">{desc}</p>
+        <a
+          href={`https://wa.me/919130146677?text=${encodeURIComponent(`Hi, I'd like to enquire about: ${name}`)}`}
+          target="_blank" rel="noreferrer"
+          className="inline-flex items-center gap-2 font-eyebrow text-[10px] text-gold border-b border-gold pb-1 hover:border-gold/60 transition-colors"
+        >
+          Enquire Now <span>→</span>
+        </a>
+      </div>
+
+      {/* Bottom text for non-hover state (desktop fallback) */}
+      <div className="hidden md:block absolute bottom-0 left-0 right-0 p-8 text-offwhite opacity-100 group-hover:opacity-0 transition-opacity duration-700 z-10 bg-gradient-to-t from-black/80 to-transparent">
         <h3 className="font-serif text-3xl md:text-4xl">{name}</h3>
         <p className="text-offwhite/65 text-sm mt-2 max-w-xs">{desc}</p>
         <a
