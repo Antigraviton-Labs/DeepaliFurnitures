@@ -32,6 +32,7 @@ export const Categories = () => {
               href="#contact"
               key={c.name}
               data-reveal
+              aria-label={`Browse ${c.name} furniture category - ${c.desc}`}
               className={`reveal group relative overflow-hidden border border-offwhite/10 bg-walnut hover:border-gold/60 transition-all duration-700 p-8 flex flex-col justify-between ${c.span}`}
               style={{ transitionDelay: `${i * 80}ms` }}
             >

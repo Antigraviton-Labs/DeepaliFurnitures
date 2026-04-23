@@ -90,6 +90,7 @@ export const FeaturedCollection = () => {
 const Card = ({ name, material, desc, tone, index, image, mobile = false }: { name: string; material: string; desc: string; tone: string; index: number; image: string; mobile?: boolean }) => {
   return (
     <article
+      aria-label={`${name} - ${material}. ${desc}`}
       className={`group relative shrink-0 overflow-hidden bg-espresso ${mobile ? "w-full aspect-[4/5]" : "w-[58vw] md:w-[42vw] lg:w-[32vw] h-[72vh]"}`}
     >
       {/* Image background */}

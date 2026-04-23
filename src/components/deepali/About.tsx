@@ -24,6 +24,8 @@ export const About = () => {
             <div 
               className="absolute inset-6 bg-cover bg-center border border-gold/60"
               style={{ backgroundImage: "url('/deepal%20furnitures.jpg')" }}
+              role="img"
+              aria-label="Deepali Furniture Mall heritage showroom - Four decades of craft since 1981"
             />
             
             {/* Dark Overlay */}

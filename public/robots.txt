@@ -1,5 +1,6 @@
 # Deepali Furniture Mall - Robots.txt
-# Last updated: April 24, 2026
+# Last updated: 2025-01-09
+# Website: https://deepalifurnitures.com/
 
 # Allow all search engines
 User-agent: *
@@ -7,34 +8,37 @@ Allow: /
 Disallow: /admin
 Disallow: /.git
 Disallow: /.env
+Disallow: /node_modules
 
 # Crawl delay for all bots (in seconds)
 Crawl-delay: 1
 
-# Specific bot rules
+# Googlebot
 User-agent: Googlebot
 Allow: /
 Crawl-delay: 1
 
+# Bingbot
 User-agent: Bingbot
 Allow: /
 Crawl-delay: 2
 
+# Yahoo Slurp
 User-agent: Slurp
 Allow: /
 
+# DuckDuckGo
 User-agent: DuckDuckBot
 Allow: /
 
+# Baidu
 User-agent: Baiduspider
 Allow: /
 
+# Yandex
 User-agent: Yandexbot
 Allow: /
 
 # Sitemap location
-Sitemap: https://deepalifrnitures.com/sitemap.xml
-Allow: /
+Sitemap: https://deepalifurnitures.com/sitemap.xml
 
-User-agent: *
-Allow: /
